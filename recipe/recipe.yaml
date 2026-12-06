@@ -4,17 +4,17 @@
 
 context:
   name: freecad
-  version: "2026.09.16"
-  sha256: 1fba830dbb58c67c88222b375d336e721f03e728cdb0392b4080f6ef02fea0c4
+  version: "26.3"
+  sha256: "8d5dea4fac5c63f26b36516dc2fc202201ec97e162465d302c84543e93f80698"
   # Increment for rebuilds of the same version. Optional: set FEATURE_DEBUG=1 and bump in CI for +500 if needed.
-  build_number: 1
+  build_number: 0
 
 package:
   name: ${{ name }}
   version: ${{ version }}
 
 source:
-  url: https://github.com/FreeCAD/FreeCAD/releases/download/weekly-${{ version }}/freecad_source_weekly-${{ version }}.tar.gz
+  url: "https://github.com/FreeCAD/FreeCAD/releases/download/${{ version }}/freecad_source_{{ version }}.tar.gz"
   sha256: ${{ sha256 }}
   patches:
     # Boost >= 1.84: ADL hooks for boost::intrusive_ptr<CoinPtr> (SoBase ref/unref).
