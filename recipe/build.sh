@@ -33,7 +33,7 @@ if [[ "${target_platform}" =~ osx-arm64 && "${CONDA_BUILD_CROSS_COMPILATION:-}" 
     ln -s "${BUILD_PREFIX}/lib/qt6/uic" "${PREFIX}/lib/qt6/uic"
     ln -s "${BUILD_PREFIX}/lib/qt6/rcc" "${PREFIX}/lib/qt6/rcc"
     ln -s "${BUILD_PREFIX}/lib/qt6/bin/lrelease" "${PREFIX}/lib/qt6/bin/lrelease"
-    
+
     # Additional debugging information
     echo "Adjusted Qt tools for osx-arm64 with build variant qt6"
     echo "Removed: ${PREFIX}/lib/qt6/moc"
@@ -63,6 +63,8 @@ cmake -G "Ninja" -B build -S . \
       -D SMESH_INCLUDE_DIR:FILEPATH="$PREFIX/include/smesh" \
       -D FREECAD_USE_EXTERNAL_SMESH=ON \
       -D FREECAD_USE_EXTERNAL_FMT:BOOL=OFF \
+      -D FREECAD_USE_EXTERNAL_COIN_PIVY:BOOL=ON \
+      -D COIN3D_INCLUDE_DIR:FILEPATH="$PREFIX/include" \
       -D BUILD_FLAT_MESH:BOOL=ON \
       -D BUILD_WITH_CONDA:BOOL=ON \
       -D Python_EXECUTABLE:FILEPATH="$PYTHON" \
