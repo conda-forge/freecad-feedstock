@@ -86,7 +86,7 @@ requirements:
     - yaml-cpp
     - zlib
   run:
-    - graphviz
+    # - graphviz
     - gmsh
     - if: linux
       then:
