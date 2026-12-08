@@ -1,0 +1,17 @@
+--- a/src/Gui/WorkbenchManipulatorPython.cpp
++++ b/src/Gui/WorkbenchManipulatorPython.cpp
+@@ -57,8 +57,12 @@
+ 
+ WorkbenchManipulatorPython::~WorkbenchManipulatorPython()
+ {
+-    Base::PyGILStateLocker lock;
+-    object = Py::None();
++    // The static manipulator set may be destroyed after the Python
++    // interpreter is finalized; only touch Python objects while it lives.
++    if (Py_IsInitialized()) {
++        Base::PyGILStateLocker lock;
++        object = Py::None();
++    }
+ }
+ 
+ /*!
