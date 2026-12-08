@@ -23,6 +23,8 @@ source:
     - patches/cross_compiling_skip_pyside6_import_check.patch
     # VTK 9.7: numpy_support no longer re-exports vtkConstants (upstream d7bba29475)
     - patches/fem-vtk97-import-cell-types.patch
+    # Segfault at process exit: static manipulator set destroyed after Py_Finalize
+    - patches/0001-fix-segfault-in-WorkbenchManipulatorPython-destructor.patch
 
 build:
   number: ${{ build_number }}
